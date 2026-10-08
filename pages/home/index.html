@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <style>
@@ -31,11 +31,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Control Panel</title>
     <link rel="icon" type="image/png" href="../../assets/icons/scp-logo.png" />
-    <script
-      defer
-      src="https://umami-proxy.piotrunius.workers.dev/script.js"
-      data-website-id="933e33b2-1c22-42cf-b978-140f25ac6920"
-    ></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df2e88ac43464154bcd921e2b0c2fc1e"}'></script><!-- End Cloudflare Web Analytics -->
 
     <!-- Home page styling -->
     <link rel="stylesheet" href="../../src/styles/pages/home.css" />
@@ -274,10 +270,6 @@
       import { initPerformanceToggle } from "../../src/scripts/core/performance-toggle.js";
       import { initAudioToggle } from "../../src/scripts/core/audio-toggle.js";
       import { AudioManager } from "../../src/scripts/utils/audio-manager.js";
-      import {
-        trackEvent,
-        trackNavigation,
-      } from "../../src/scripts/utils/umami-tracker.js"; // Umami tracking
 
       initPerformanceToggle();
       initAudioToggle();
@@ -296,9 +288,6 @@
         toggle.classList.toggle("expanded");
         links.classList.toggle("show");
         audioManager.playClickSound();
-
-        // Umami tracking: Track resources toggle
-        trackEvent("Resources_Toggle", { expanded: !isExpanded });
       });
 
       // Add hover/click sounds to all buttons
@@ -308,43 +297,6 @@
       buttons.forEach((btn) => {
         btn.addEventListener("mouseenter", () => audioManager.playHoverSound());
         btn.addEventListener("click", () => audioManager.playClickSound());
-      });
-
-      // Umami tracking: Track main navigation buttons
-      const broadcastBtn = document.querySelector(
-        'button.main-btn[onclick*="broadcast/simple"]',
-      );
-      if (broadcastBtn) {
-        broadcastBtn.addEventListener("click", () => {
-          trackNavigation("broadcast_simple", "home");
-        });
-      }
-
-      const scp914Btn = document.querySelector(
-        'button.main-btn[onclick*="scp-914"]',
-      );
-      if (scp914Btn) {
-        scp914Btn.addEventListener("click", () => {
-          trackNavigation("scp914", "home");
-        });
-      }
-
-      const creditsBtn = document.querySelector(
-        'button.main-btn[onclick*="credits"]',
-      );
-      if (creditsBtn) {
-        creditsBtn.addEventListener("click", () => {
-          trackNavigation("credits", "home");
-        });
-      }
-
-      // Umami tracking: Track external links
-      const linkBtns = document.querySelectorAll(".link-btn");
-      linkBtns.forEach((link) => {
-        link.addEventListener("click", () => {
-          const linkText = link.textContent.trim();
-          trackEvent("External_Link_Clicked", { link: linkText });
-        });
       });
     </script>
     <script>

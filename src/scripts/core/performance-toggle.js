@@ -3,7 +3,6 @@
  * Adds a toggle button to pages for performance mode
  */
 
-import { trackToggle } from "../utils/umami-tracker.js"; // Umami tracking
 import { Logger } from "./logger.js";
 import performanceMode from "./performance-mode.js";
 
@@ -52,9 +51,6 @@ export function createPerformanceToggle() {
       `Performance mode: ${wasEnabled} -> ${nowEnabled}, toggle returned: ${newState}`,
     );
     updateUI(nowEnabled);
-
-    // Umami tracking: Track performance mode toggle
-    trackToggle("Performance", nowEnabled);
   });
 
   // Observe mode changes

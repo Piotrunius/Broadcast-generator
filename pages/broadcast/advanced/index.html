@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <!--
   ███████╗ ██████╗██████╗       ████████╗███████╗██████╗ ██╗   ██╗██╗███╗   ██╗ █████╗ ██╗
   ██╔════╝██╔════╝██╔══██╗      ╚══██╔══╝██╔════╝██╔══██╗████╗ ████║██║████╗  ██║██╔══██╗██║
@@ -9,11 +9,6 @@
   ╚══════╝ ╚═════╝╚═══════════════╝   ╚══════╝╚══════╝╚══════╝╚══════╝╚══════╝
 
   [CLASSIFIED - LEVEL 4 CLEARANCE REQUIRED]
-
-  HINT #2: Old school gamers know the universal cheat code...
-           It starts with directional inputs and ends with two letters.
-
-  HINT #3: ↑↑↓↓←→←→ + ?? (Check footer for final piece)
 -->
 
   <head>
@@ -45,11 +40,7 @@
       type="image/png"
       href="../../../assets/icons/scp-logo.png"
     />
-    <script
-      defer
-      src="https://umami-proxy.piotrunius.workers.dev/script.js"
-      data-website-id="933e33b2-1c22-42cf-b978-140f25ac6920"
-    ></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df2e88ac43464154bcd921e2b0c2fc1e"}'></script><!-- End Cloudflare Web Analytics -->
     <link
       rel="stylesheet"
       href="../../../src/styles/pages/broadcast-advanced.css"
@@ -61,7 +52,6 @@
     />
     <link rel="stylesheet" href="../../../src/styles/base/responsive.css" />
     <link rel="stylesheet" href="../../../src/styles/feedback.css" />
-    <link rel="stylesheet" href="../../../src/styles/base/refined-theme.css" />
   </head>
 
   <body>
@@ -75,12 +65,7 @@
           />
           <div class="header-content">
             <h1>- Broadcast Terminal -</h1>
-            <p class="subtitle">
-              SCP Site Roleplay — Secure Broadcast Interface<span
-                id="anomalySpanEe"
-                class="hidden-anomaly-trigger"
-              ></span>
-            </p>
+            <p class="subtitle">SCP Site Roleplay — Secure Broadcast Interface</p>
           </div>
         </header>
 
@@ -325,20 +310,6 @@
                 >Piotrunius</a
               >
             </p>
-            <p
-              style="
-                font-size: 8px;
-                opacity: 0.3;
-                margin-top: 8px;
-                color: #666;
-                letter-spacing: 0.5px;
-              "
-              title="HINT #4: The final sequence"
-            >
-              LEGACY_PROTOCOL: <span style="opacity: 0.6">B</span
-              ><span style="opacity: 0.4">•</span
-              ><span style="opacity: 0.6">A</span>
-            </p>
           </div>
         </footer>
       </section>
@@ -364,10 +335,6 @@
       type="module"
       src="../../../src/scripts/broadcast/advanced/main-advanced.js"
     ></script>
-    <script src="../../../src/scripts/easter-eggs/konami-easter-egg.js"></script>
-    <script src="../../../src/scripts/easter-eggs/easter-egg-flickering.js"></script>
-    <script src="../../../src/scripts/easter-eggs/easter-egg-clipboard.js"></script>
-    <script src="../../../src/scripts/easter-eggs/easter-egg-silence.js"></script>
     <script>
       // Reveal only after full load to avoid FOUC/layout flashes
       const reveal = () =>
@@ -378,7 +345,5 @@
         window.addEventListener("load", reveal, { once: true });
       }
     </script>
-    <script src="../../../src/scripts/easter-eggs/easter-egg-clock.js"></script>
-    <script src="../../../src/scripts/easter-eggs/easter-egg-pattern.js"></script>
   </body>
 </html>

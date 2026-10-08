@@ -1,5 +1,4 @@
 import { AudioManager } from "../../utils/audio-manager.js";
-import { trackAndNavigate, trackEvent } from "../../utils/umami-tracker.js"; // Umami tracking
 import {
   isTyping,
   setAudioManager as setTypewriterAudio,
@@ -76,9 +75,6 @@ function initializeApp() {
       if (!isAlreadyOpen) {
         contentPanel.classList.add("show");
         mainBtn.setAttribute("aria-expanded", "true");
-
-        // Umami tracking: Track menu open in advanced mode
-        trackEvent("Menu_Opened_Advanced", { menu: panelId });
       }
       audioManager.playToggle();
     });
@@ -110,12 +106,6 @@ function initializeApp() {
 
           debouncedUpdateLiveOutput();
           audioManager.playClick();
-
-          // Umami tracking: Track menu option selection in advanced mode
-          trackEvent("Menu_Option_Selected_Advanced", {
-            menu: panelId,
-            option: selectedValue,
-          });
         });
       });
     }
@@ -176,15 +166,6 @@ function initializeApp() {
             }
             debouncedUpdateLiveOutput();
             audioManager.playClick();
-
-            // Umami tracking: Track checkbox toggle in advanced mode
-            const checkboxLabel =
-              checkbox.closest("label")?.textContent.trim() || checkbox.id;
-            trackEvent("Checkbox_Toggled_Advanced", {
-              menu: panelId,
-              checkbox: checkboxLabel,
-              checked: checkbox.checked,
-            });
           });
         });
     }
@@ -226,15 +207,7 @@ function initializeApp() {
 
       // Check for overflow
       if (generatedOutput.overflow) {
-        // Easter egg: sprawdź czy wszystkie opcje są zaznaczone
-        const allSelected = areAllOptionsSelected();
-
-        // Easter egg: zmień tło na niebieskie, normalnie czerwone
-        if (allSelected) {
-          outputEl.classList.add("copy-easter-egg");
-        } else {
-          outputEl.classList.add("copy-error");
-        }
+        outputEl.classList.add("copy-error");
         outputEl.style.animation = "none";
         outputEl.offsetHeight; // Trigger reflow to restart animation
         outputEl.style.animation = "shake 0.5s";
@@ -258,25 +231,16 @@ function initializeApp() {
           container.appendChild(errorEl);
         }
 
-        // Easter egg message gdy wszystkie opcje są zaznaczone
-        if (allSelected) {
-          errorEl.textContent =
-            "You absolute madman... Just press ESC + L + ENTER at this point.";
-          errorEl.style.color = "#4da6ff";
-          errorEl.style.background = "rgba(77, 166, 255, 0.15)";
-          errorEl.style.border = "1px solid rgba(77, 166, 255, 0.5)";
-        } else {
-          errorEl.textContent =
-            "MESSAGE TOO LONG! Exceeds 200 character limit.";
-          errorEl.style.color = "var(--red)";
-          errorEl.style.background = "rgba(255, 0, 0, 0.15)";
-          errorEl.style.border = "1px solid rgba(255, 0, 0, 0.4)";
-        }
+        errorEl.textContent =
+          "MESSAGE TOO LONG! Exceeds 200 character limit.";
+        errorEl.style.color = "var(--red)";
+        errorEl.style.background = "rgba(255, 0, 0, 0.15)";
+        errorEl.style.border = "1px solid rgba(255, 0, 0, 0.4)";
         errorEl.style.display = "block";
 
         setTimeout(() => {
           errorEl.style.display = "none";
-          outputEl.classList.remove("copy-error", "copy-easter-egg");
+          outputEl.classList.remove("copy-error");
         }, 3000);
 
         audioManager.playError();
@@ -290,11 +254,6 @@ function initializeApp() {
           copyBtn.textContent = "COPIED!";
           setTimeout(() => (copyBtn.textContent = "COPY"), 1000);
           audioManager.playSuccess();
-
-          // Umami tracking: Track copy in advanced mode
-          trackEvent("Copy_Button_Clicked_Advanced", {
-            characterCount: generatedOutput.message.length,
-          });
         })
         .catch((err) => {
           audioManager.playError();
@@ -515,42 +474,6 @@ function getBroadcastOptions() {
   };
 }
 
-// Easter egg checker - sprawdza czy wszystkie opcje są zaznaczone
-function areAllOptionsSelected() {
-  // Sprawdź czy wszystkie 11 checkboxów Breached SCPs jest zaznaczonych
-  const allBreachedScps = document.querySelectorAll(
-    '#breachedScpsContent input[type="checkbox"]',
-  );
-  const checkedBreachedScps = document.querySelectorAll(
-    "#breachedScpsContent input:checked",
-  );
-
-  // Sprawdź czy wszystkie 6 checkboxów Requirements jest zaznaczonych
-  const allRequirements = document.querySelectorAll(
-    '#requirementsContent input[type="checkbox"]',
-  );
-  const checkedRequirements = document.querySelectorAll(
-    "#requirementsContent input:checked",
-  );
-
-  // Sprawdź czy wszystkie 4 eventy są wybrane (teraz też checkboxy)
-  const allEvents = document.querySelectorAll(
-    '#eventsContent input[type="checkbox"]',
-  );
-  const selectedEvents = document.querySelectorAll(
-    "#eventsContent input:checked",
-  );
-
-  return (
-    allBreachedScps.length > 0 &&
-    checkedBreachedScps.length === allBreachedScps.length &&
-    allRequirements.length > 0 &&
-    checkedRequirements.length === allRequirements.length &&
-    allEvents.length > 0 &&
-    selectedEvents.length === allEvents.length
-  );
-}
-
 // Character counter - shows current length and provides visual feedback
 function updateCharCounter() {
   const outputElement = document.getElementById("output");
@@ -766,9 +689,6 @@ function clearAll() {
 
   // Force UI refresh
   document.body.offsetHeight; // Trigger reflow
-
-  // Umami tracking: Track clear action in advanced mode
-  trackEvent("Clear_Button_Clicked_Advanced", { page: "broadcast_advanced" });
 }
 
 const style = document.createElement("style");
@@ -797,14 +717,7 @@ const switchBtn = document.getElementById("modeSwitch");
 if (switchBtn) {
   switchBtn.classList.add("active");
   switchBtn.addEventListener("click", () => {
-    // Umami tracking: Track mode switch from advanced to simple
-    trackEvent("Mode_Switch_Clicked", { from: "advanced", to: "simple" });
-    // Use utility function to track and navigate with proper timing
-    trackAndNavigate(
-      "../simple/index.html",
-      "broadcast_simple",
-      "broadcast_advanced",
-    );
+    window.location.href = "../simple/index.html";
   });
   switchBtn.addEventListener("mouseenter", () => audioManager.playHover());
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,11 +7,7 @@
 
     <link rel="icon" type="image/png" href="../../assets/icons/scp-logo.png" />
 
-    <script
-      defer
-      src="https://umami-proxy.piotrunius.workers.dev/script.js"
-      data-website-id="933e33b2-1c22-42cf-b978-140f25ac6920"
-    ></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df2e88ac43464154bcd921e2b0c2fc1e"}'></script><!-- End Cloudflare Web Analytics -->
 
     <link rel="stylesheet" href="../../src/styles/pages/credits.css" />
     <link rel="stylesheet" href="../../src/styles/base/responsive.css" />
@@ -88,21 +84,15 @@
       <script type="module">
         import { initPerformanceToggle } from "../../src/scripts/core/performance-toggle.js";
         import { initAudioToggle } from "../../src/scripts/core/audio-toggle.js";
-        import {
-          trackEvent,
-          trackAndNavigate,
-        } from "../../src/scripts/utils/umami-tracker.js"; // Umami tracking
 
         initPerformanceToggle();
         initAudioToggle();
 
-        // Umami tracking: Track Back button click in credits page
+        // Navigate back to the home control panel
         const backBtnCredits = document.getElementById("backBtnCredits");
         if (backBtnCredits) {
           backBtnCredits.addEventListener("click", () => {
-            trackEvent("Back_Button_Clicked", { from: "credits" });
-            // Use utility function to track and navigate with proper timing
-            trackAndNavigate("index.html", "home", "credits");
+            window.location.href = "index.html";
           });
         }
       </script>

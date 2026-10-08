@@ -33,14 +33,14 @@ A web-based control panel featuring a broadcast generator and SCP-914 recipe ana
 
 ### Online Access
 
-Visit the live site: [Live Site](https://aresysite.github.io/Broadcast-generator)
+Visit the live site: [Live Site](https://piotrunius.github.io/Broadcast-generator)
 
 ### Local Development
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/aresysite/Broadcast-generator.git
+git clone https://github.com/Piotrunius/Broadcast-generator.git
 cd Broadcast-generator
 ```
 
@@ -110,7 +110,7 @@ Broadcast-generator/
 - **HTML5**: Structure and content
 - **CSS3**: Styling and animations
 - **JavaScript (ES6+)**: Interactive functionality
-- **Umami Analytics**: Privacy-focused analytics
+- **Cloudflare Web Analytics**: Privacy-friendly site analytics
 - **Copilot**: Built with the help of modern AI tools to ensure clean and efficient code.
 
 ## 📊 Language Composition
@@ -160,7 +160,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 🐛 Issues
 
-Found a bug or have a suggestion? Please [open an issue](https://github.com/aresysite/Broadcast-generator/issues).
+Found a bug or have a suggestion? Please [open an issue](https://github.com/Piotrunius/Broadcast-generator/issues).
 
 ## ⚠️ Disclaimer
 

@@ -1,5 +1,4 @@
 import { AudioManager } from "../utils/audio-manager.js";
-import { trackAndNavigate, trackEvent } from "../utils/umami-tracker.js"; // Umami tracking
 import { RAW_RECIPES } from "./data/scp-recipes.js";
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -192,9 +191,6 @@ if (clearBtn) {
 
     const resultEl = document.getElementById("result");
     if (resultEl) resultEl.textContent = "";
-
-    // Umami tracking: Track clear action in SCP-914
-    trackEvent("Clear_Button_Clicked", { page: "scp914" });
   });
 }
 
@@ -405,13 +401,6 @@ if (calcBtn) {
     } else {
       playSuccess();
     }
-
-    // Umami tracking: Track calculate recipes action
-    trackEvent("Calculate_Recipes_Clicked", {
-      hasInput: !!inputVal,
-      hasOutput: !!outputVal,
-      success: !!route,
-    });
   });
 }
 
@@ -425,12 +414,10 @@ function playError() {
   beep(200, 0.2, 0.05);
 }
 
-// Umami tracking: Track Back button click in SCP-914
+// Navigate back to the home control panel
 const backBtn914 = document.getElementById("backBtn914");
 if (backBtn914) {
   backBtn914.addEventListener("click", () => {
-    trackEvent("Back_Button_Clicked", { from: "scp914" });
-    // Use utility function to track and navigate with proper timing
-    trackAndNavigate("../home/index.html", "home", "scp914");
+    window.location.href = "../home/index.html";
   });
 }
