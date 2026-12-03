@@ -33,7 +33,7 @@ A web-based control panel featuring a broadcast generator and SCP-914 recipe ana
 
 ### Online Access
 
-Visit the live site: [Live Site](https://piotrunius.github.io/Broadcast-generator)
+Visit the live site: [Live Site](https://broadcast.piotrunius.dev)
 
 ### Local Development
 
